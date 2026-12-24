@@ -1,0 +1,5 @@
+$kind: http-request
+name: SITE
+url: "{{BASE_URL}}"
+method: GET
+order: 467

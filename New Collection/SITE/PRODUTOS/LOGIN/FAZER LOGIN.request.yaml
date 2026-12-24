@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{BASE_URL}}LOGIN"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"MBRMBR@qa.com.br\",\r
+
+    \  \"password\": \"teste1\"\r
+
+    }"
+auth:
+  type: bearer
+order: 2000

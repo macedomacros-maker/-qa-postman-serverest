@@ -1,0 +1,58 @@
+$kind: http-request
+url: https://serverest.dev/produtos/Yer5SfM8XOPRQgvn
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      const criarUsuario = {
+          url: pm.variables.get("BASE_URL") + "usuarios",
+          method: "POST",
+          header: {
+              "Content-Type": "application/json"
+          },
+          body: {
+              mode: "raw",
+              raw: JSON.stringify({
+                  nome: "Marcos QA",
+                  email: "Mbr@gmail.com",
+                  password: "teste1",
+                  administrador: "true"
+              })
+          }
+      };
+
+      pm.sendRequest(criarUsuario, function () {
+          const postRequest = {
+              url: pm.variables.get("BASE_URL") + "login",
+              method: "POST",
+              header: {
+                  "Content-Type": "application/json"
+              },
+              body: {
+                  mode: "raw",
+                  raw: JSON.stringify({
+                      email: "Mbr@gmail.com",
+                      password: "teste1"
+                  })
+              }
+          };
+
+          pm.sendRequest(postRequest, function (err, res) {
+              let responseJson = res.json();
+              let auth = responseJson["authorization"].split(" ");
+              console.log(auth[1]);
+              pm.globals.set("token", auth[1]);
+          });
+      });
+    language: text/javascript
+order: 262

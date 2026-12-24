@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{BASE_URL}}usuarios"
+method: GET
+auth:
+  type: apikey
+order: 3000

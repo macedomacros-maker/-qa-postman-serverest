@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{BASE_URL}}usuarios"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"nome\": \"MBRTEST\",\r
+
+    \  \"email\": \"MBRMBR@qa.com.br\",\r
+
+    \  \"password\": \"teste1\",\r
+
+    \  \"administrador\": \"true\"\r
+
+    }"
+auth:
+  type: bearer
+order: 1549

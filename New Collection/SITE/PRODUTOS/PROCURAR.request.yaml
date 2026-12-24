@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{BASE_URL}}PRODUTOS"
+method: GET
+examples: .resources/PROCURAR.resources/examples
+order: 388
