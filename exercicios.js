@@ -14,3 +14,21 @@ if (idade >= 18) {
    let produto = { nome: "mouse", preco: 50 }
 console.log(produto.preco)
 console.log(produto.nome)
+let senha = "1234"
+if (senha === "1234") {
+  console.log("certa")
+} else {
+  console.log("errada")
+}
+let usuario = "marcos"
+if (usuario === "marcos" && senha === "1234") {
+  console.log("entrou")
+} else {
+  console.log("negado")
+}
+let dia = "sabado"
+if (dia === "sabado" || dia === "domingo") {
+  console.log("folga")
+} else {
+  console.log("trabalho")
+}
